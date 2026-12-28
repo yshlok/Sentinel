@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.env
+.env.*
+!.env.example
+atlas-credentials.env
+coverage
+.DS_Store
+*.log
+.superpowers
+.impeccable
