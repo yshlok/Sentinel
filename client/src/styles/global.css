@@ -632,6 +632,7 @@ textarea.input-box {
   font-size: 12px;
   font-weight: 500;
   width: fit-content;
+  white-space: nowrap;
 }
 
 .dot {
@@ -796,20 +797,23 @@ textarea.input-box {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 20px;
+  overflow-y: auto;
 }
 
 .login-card {
   width: min(440px, 100%);
+  margin: auto;
   background: var(--bg-surface);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  padding: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   animation: modalScale 260ms var(--ease-out) both;
 }
 
@@ -884,7 +888,7 @@ textarea.input-box {
   }
 
   .ticket-row {
-    grid-template-columns: 80px minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
   }
 }
 

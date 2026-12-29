@@ -49,12 +49,18 @@ async function apiRequest(path, options = {}) {
   const data = contentType.includes('application/json') ? await response.json() : null;
 
   if (!response.ok) {
+    if (!data && response.status >= 500) {
+      throw new Error('Sentinel API is unavailable. Ensure the backend server is running.');
+    }
     throw new Error(data?.error || `Request failed (${response.status})`);
   }
   return data;
 }
 
 export const api = {
+  health() {
+    return apiRequest('/api/health');
+  },
   login(email, password) {
     return apiRequest('/api/auth/login', {
       method: 'POST',

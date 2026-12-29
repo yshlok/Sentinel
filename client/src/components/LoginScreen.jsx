@@ -8,7 +8,7 @@ const DEMO_ACCOUNTS = [
   { role: 'Lead', email: 'lead@sentinel.dev', team: 'Escalation & SLA' }
 ];
 
-export function LoginScreen({ onLogin, onRegister }) {
+export function LoginScreen({ onLogin, onRegister, dbNotice }) {
   const { theme, toggleTheme } = useTheme();
   const [mode, setMode] = useState('login');
   const [name, setName] = useState('');
@@ -73,6 +73,15 @@ export function LoginScreen({ onLogin, onRegister }) {
             </p>
           </div>
         </div>
+
+        {dbNotice && (
+          <div
+            className="breakdown-row"
+            style={{ fontSize: 12, color: 'var(--high)', background: 'var(--high-soft)' }}
+          >
+            {dbNotice}
+          </div>
+        )}
 
         {error && <div className="error-banner">{error}</div>}
 

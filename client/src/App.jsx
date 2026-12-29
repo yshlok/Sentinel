@@ -44,6 +44,24 @@ export default function App() {
   const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState('');
   const [errorBanner, setErrorBanner] = useState('');
+  const [dbNotice, setDbNotice] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    api
+      .health()
+      .then((res) => {
+        if (active && res?.database === 'memory') {
+          setDbNotice(
+            'Using local session database because MongoDB Atlas blocked this IP. Add 0.0.0.0/0 in Atlas Network Access to sync with cloud.'
+          );
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const showToast = useCallback((message) => {
     setToast(message);
@@ -223,7 +241,7 @@ export default function App() {
     return (
       <>
         <AmbientBackdrop />
-        <LoginScreen onLogin={login} onRegister={register} />
+        <LoginScreen onLogin={login} onRegister={register} dbNotice={dbNotice} />
       </>
     );
   }
@@ -253,6 +271,14 @@ export default function App() {
           />
 
           <main className="content-wrap">
+            {dbNotice && (
+              <div
+                className="breakdown-row"
+                style={{ fontSize: 13, color: 'var(--high)', background: 'var(--high-soft)' }}
+              >
+                {dbNotice}
+              </div>
+            )}
             {errorBanner && <div className="error-banner">{errorBanner}</div>}
 
             <KpiStrip overview={analytics?.overview} counts={counts} />
